@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Nặn thế giới</title>
+<title>Minh | Nếu tôi là một AI</title>
 <meta name="claude:search" content="Trang giới thiệu bản thân tiếng Việt, một màn hình: chữ bên cạnh một cảnh 3D đất nặn tự chạy. Một AI hình cục bột tò he liên tục nặn cây cối, sinh vật, thành phố rồi cả vũ trụ, nền chuyển từ vàng ban ngày sang hoàng hôn, đêm và không gian. Năm món đồ trên hành tinh mở ra các sản phẩm web thật. Kiểu portfolio, claymation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tôi sẽ trông như một cục bột tò he: có thể nhào nặn thành vạn vật.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://leminhvng.tranminh-contact.workers.dev/">
+<meta property="og:title" content="Minh | Nếu tôi là một AI"><meta property="og:description" content="Tôi sẽ trông như một cục bột tò he: có thể nhào nặn thành vạn vật.">
+<meta property="og:image" content="https://leminhvng.tranminh-contact.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e2303a'/%3E%3Ccircle cx='11' cy='14' r='5' fill='%23fff8ea'/%3E%3Ccircle cx='21' cy='14' r='5' fill='%23fff8ea'/%3E%3Ccircle cx='11.5' cy='14.5' r='2.6' fill='%2333232b'/%3E%3Ccircle cx='20.500' cy='14.5' r='2.6' fill='%2333232b'/%3E%3Cpath d='M12 22q4 4 8 0' stroke='%2333232b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#ffc42e;--ink:#43101a;--card:#fff6df}
@@ -238,13 +244,14 @@ const MOODS={day:['#ffc42e',0,'#fff4e0'],noon:['#8ed8f3',0,'#ffffff'],dawn:['#ff
 function setMood(m){mood=m;const q=document.documentElement.style;q.setProperty('--bg',MOODS[m][0]);q.setProperty('--ink',MOODS[m][1]?'#fff1d2':'#43101a')}
 const kill=o=>{if(!o.dead)o.dead=now||.001};
 /* mỗi dòng: chữ hiện ra, nền, hoặc vật ngoài vũ trụ [loại, màu, cỡ, chỗ] */
-const PLAY=[['một khu rừng','day'],['cá voi hồng biết bay'],['voi tím tí hon biết bay'],
- ['ba khinh khí cầu','noon'],['cầu vồng khổng lồ'],['một thành phố'],['thỏ trắng khổng lồ'],
- ['rồng vàng khổng lồ','dawn'],['đàn bướm'],['một thư viện'],
- ['bốn đèn lồng','dusk'],['mèo trắng biết bay'],['nỗi nhớ nhà'],
- ['mặt trăng khổng lồ','night'],['năm ngôi sao'],
+const PLAY=[['một khu rừng','day'],['cá voi hồng biết bay'],
+ ['ba khinh khí cầu','noon'],['cầu vồng khổng lồ'],
+ ['bốn đèn lồng','dusk'],['mặt trăng khổng lồ','night'],
  ['cả một vũ trụ','space',['ringed',C.orange,2.7,[5.4,4.9,-2]]],['một tàu vũ trụ',0,['rocket',C.red,2.5,[-6.1,-1.1,0]]],['hành tinh đỏ',0,['globe2',C.red,2.5,[6.4,-.9,0]]],['một phi hành gia',0,['astro',null,2.2,[-4.5,-5.2,0]]],['sao chổi',0,['comet',null,2.4,[.9,6.9,-2]]],['đĩa bay',0,['ufo',C.purple,2.2,[1.2,-5.9,0]]],['hành tinh kẹo ngọt',0,['globe2',C.pink,1.9,[5.9,-5.4,-1]]],['một thiên hà mới',0,['galaxy',null,2.6,[-6.9,2.1,-3]]],
- ['bình minh','pink'],['những người bạn'],['trái tim khổng lồ'],['một vườn hoa']];
+ ['bình minh','pink'],['những người bạn'],['trái tim khổng lồ'],['một vườn hoa'],
+ ['một thành phố','noon'],['thỏ trắng khổng lồ'],['voi tím tí hon biết bay'],
+ ['năm ngôi sao','dusk'],['mèo trắng biết bay'],['nỗi nhớ nhà'],
+ ['rồng vàng khổng lồ','dawn'],['đàn bướm'],['một thư viện']];
 let step=0,nextAt=1.2,paused=false,typing=null;
 function type(t){clearInterval(typing);if(calm){$('idea').textContent=t;return}let i=0;$('idea').textContent='\u00a0';typing=setInterval(()=>{$('idea').textContent=t.slice(0,++i);if(i>=t.length)clearInterval(typing)},45)}
 function play(){
